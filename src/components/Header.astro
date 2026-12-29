@@ -1,0 +1,31 @@
+---
+import { WHATSAPP } from '../config';
+---
+<header class="header">
+  <a class="header__logo" href="/" aria-label="Street Racing Motoparts, inicio">
+    <img src="/img/firma-sr-web.svg" alt="Street Racing Motoparts" width="313" height="50" />
+  </a>
+  <a class="header__cta" href={WHATSAPP} target="_blank" rel="noopener">Contactanos</a>
+</header>
+
+<style>
+  .header {
+    height: var(--header-h);
+    padding-inline: var(--margen);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--divisor);
+    background: var(--negro);
+  }
+  .header__logo { width: var(--logo-w); min-width: 0; flex: 0 1 auto; }
+  .header__logo img { width: 100%; height: auto; }
+  .header__cta {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: clamp(40px, 33px + 1.1vw, 44px);
+    padding-inline: clamp(14px, 0.5rem + 1.6vw, 32px);
+    border: 1px solid var(--naranja);
+    background: var(--negro); color: var(--blanco);
+    font-size: 15px; font-weight: 600;
+  }
+  .header__cta:hover { background: var(--naranja); color: var(--negro); }
+</style>

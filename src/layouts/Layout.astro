@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import barlow800 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import { NOMBRE, INSTAGRAM, TELEFONO } from '../config';
+
+interface Props { title?: string; description?: string; noindex?: boolean; schema?: boolean }
+const {
+  title = 'Repuestos originales KTM en Argentina | Street Racing Motoparts',
+  description = 'Repuestos originales KTM en Argentina con envíos a todo el país desde Buenos Aires. Contanos el modelo y el año de tu moto y qué repuesto buscás por WhatsApp.',
+  noindex = false,
+  schema = true,
+} = Astro.props;
+
+// Con dominio definido (SITE_URL) se generan URLs absolutas
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const og = site ? new URL('/og-image.jpg', site).href : undefined;
+
+const jsonLd = site && schema ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', site).href,
+      url: new URL('/', site).href,
+      name: NOMBRE,
+      inLanguage: 'es-AR',
+      publisher: { '@id': new URL('/#negocio', site).href },
+    },
+    {
+      '@type': ['AutoPartsStore', 'Organization'],
+      '@id': new URL('/#negocio', site).href,
+      name: NOMBRE,
+      url: new URL('/', site).href,
+      description,
+      logo: new URL('/icon-512.png', site).href,
+      image: og,
+      telephone: TELEFONO,
+      sameAs: [INSTAGRAM],
+      address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+      areaServed: { '@type': 'Country', name: 'Argentina' },
+      knowsAbout: ['Repuestos originales KTM', 'Repuestos para motos KTM', 'KTM Duke', 'KTM Adventure'],
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'ventas', telephone: TELEFONO, availableLanguage: 'es', areaServed: 'AR' }],
+    },
+  ],
+} : undefined;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#141414" />
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    {canonical && !noindex && <link rel="alternate" hreflang="es-AR" href={canonical} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preload" as="font" type="font/woff2" href={barlow800} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter400} crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NOMBRE} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    {og && <meta property="og:image:alt" content="Street Racing Motoparts: repuestos originales KTM en Argentina" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {og && <meta name="twitter:image" content={og} />}
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

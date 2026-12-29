@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { WHATSAPP } from '../config';
+---
+<Layout title="Página no encontrada | Street Racing Motoparts" description="La página que buscás no existe." noindex schema={false}>
+  <Header />
+  <main id="contenido" style="padding:80px var(--margen-texto);min-height:60vh">
+    <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:64px;line-height:.95;text-transform:uppercase">No encontramos<br />esa página</h1>
+    <p style="margin-top:20px;color:var(--texto-hero)">Volvé al inicio o escribinos por WhatsApp y te ayudamos a encontrar tu repuesto.</p>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="/" style="padding:14px 24px;background:var(--naranja);color:var(--negro);font-weight:600">Ir al inicio</a>
+      <a href={WHATSAPP} target="_blank" rel="noopener" style="padding:14px 24px;border:1px solid var(--naranja);font-weight:600">Consultanos por WhatsApp</a>
+    </p>
+  </main>
+</Layout>

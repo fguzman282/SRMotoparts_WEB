@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import duke390 from '../assets/carousel/ktm-390-duke.webp';
+import duke250 from '../assets/carousel/ktm-250-duke.webp';
+import adv24 from '../assets/carousel/ktm-390-adventure-r24.webp';
+import adv20 from '../assets/carousel/ktm-390-adventure-2020.webp';
+import { WHATSAPP } from '../config';
+
+// pm = punto focal en móvil, pd = punto focal en escritorio (object-position).
+// La moto queda a la derecha para convivir con la sombra lateral del texto.
+const slides = [
+  { alt: 'KTM 390 Duke naranja, moto naked de Street Racing Motoparts', src: duke390, pm: '86% 20%', pd: '66% center' },
+  { alt: 'KTM Duke en caballito sobre el asfalto', src: duke250, pm: '77% 20%', pd: '67% 30%' },
+  { alt: 'KTM 390 Adventure blanca y naranja en un camino de montaña', src: adv24, pm: '82% 50%', pd: '63% 75%' },
+  { alt: 'KTM 390 Adventure tomando una curva en una ruta de montaña', src: adv20, pm: '86% 50%', pd: '68% 70%' },
+];
+---
+<section class="hero" aria-labelledby="titulo">
+  <div class="hero__foto">
+    {slides.map((sl, i) => (
+      <div class={i === 0 ? 'slide is-active' : 'slide'} aria-hidden={i === 0 ? undefined : 'true'}>
+        <Image
+          src={sl.src} alt={sl.alt} widths={[768, 1280, 1920]} sizes="100vw"
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding={i === 0 ? 'auto' : 'async'}
+          style={`--pm:${sl.pm};--pd:${sl.pd}`}
+        />
+      </div>
+    ))}
+  </div>
+  <div class="hero__contenido">
+    <span class="hero__filete" aria-hidden="true"></span>
+    <h1 id="titulo">Repuestos<br />para tu KTM</h1>
+    <p>Contanos el modelo y el año de tu moto y qué repuesto buscás.</p>
+    <a class="hero__btn" href={WHATSAPP} target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true"></span>
+      Consultanos por WhatsApp
+    </a>
+  </div>
+  <div class="damero hero__damero" aria-hidden="true"></div>
+</section>
+
+
+<script>
+  // Carrusel suave: cambia de foto con fundido lento cada 7 s.
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero .slide'));
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (slides.length > 1 && !quieto) {
+    let actual = 0;
+    let timer: number | undefined;
+    const siguiente = () => {
+      slides[actual].classList.remove('is-active');
+      actual = (actual + 1) % slides.length;
+      slides[actual].classList.add('is-active');
+    };
+    const iniciar = () => { timer ??= window.setInterval(siguiente, 7000); };
+    const pausar = () => { window.clearInterval(timer); timer = undefined; };
+    document.addEventListener('visibilitychange', () => (document.hidden ? pausar() : iniciar()));
+    iniciar();
+  }
+</script>
+
+<style>
+  /* Móvil: la sección ocupa todo el alto de pantalla (menos el encabezado).
+     La foto ocupa el espacio sobrante arriba y el contenido se apoya abajo. */
+  .hero {
+    position: relative; isolation: isolate;
+    min-height: max(560px, calc(100svh - var(--header-h)));
+    display: grid; grid-template-rows: minmax(250px, 1fr) auto;
+    padding: 0 var(--margen-texto) 30px;
+  }
+  .hero__foto { grid-row: 1; position: relative; margin: 0 calc(var(--margen-texto) * -1) -32px; overflow: hidden; z-index: -1; }
+  .hero__foto::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 38%, rgba(20,20,20,.7) 72%, var(--negro) 100%);
+  }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 2200ms ease-in-out; }
+  .slide.is-active { opacity: 1; }
+  .slide :global(img) {
+    width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pm);
+    transform: scale(1); transition: transform 0s linear 2.2s; /* vuelve a 1 recién cuando terminó el fundido */
+  }
+  /* Acercamiento casi imperceptible mientras la foto está visible */
+  .slide.is-active :global(img) { transform: scale(1.06); transition: transform 11s linear; }
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+    .slide.is-active :global(img) { transform: none; transition: none; }
+  }
+  .hero__contenido { grid-row: 2; }
+
+  .hero__filete { display: block; width: 38px; height: 3px; background: var(--naranja); margin-bottom: 22px; }
+  h1 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 800; text-transform: uppercase; line-height: 0.94;
+    font-size: min(clamp(52px, 47.2px + 4.57vw, 113px), calc((100vw - 44px) / 4.9));
+    letter-spacing: 0;
+  }
+  p {
+    margin-top: clamp(20px, 14px + 1.5vw, 36px);
+    max-width: 20.5em;
+    font-size: clamp(16px, 14.14px + 0.476vw, 21px);
+    color: var(--texto-hero);
+  }
+  .hero__btn {
+    margin-top: 32px;
+    display: inline-flex; align-items: center; justify-content: center; gap: clamp(10px, 6px + 1vw, 14px);
+    min-height: clamp(51px, 46px + 0.5vw, 53px);
+    padding: 0 clamp(18px, 8px + 2.6vw, 28px);
+    background: var(--naranja); color: var(--negro);
+    font-weight: 600; font-size: clamp(16px, 15px + 0.25vw, 17px); white-space: nowrap;
+  }
+  .hero__btn:hover { background: #ff8128; }
+  .ico {
+    width: 20px; height: 20px; background: var(--negro);
+    -webkit-mask: url('/img/whatsapp-neutro.svg') center / contain no-repeat;
+            mask: url('/img/whatsapp-neutro.svg') center / contain no-repeat;
+  }
+
+  /* Escritorio */
+  @media (min-width: 1024px) {
+    .hero { display: flex; flex-direction: column; justify-content: center; padding: 60px var(--margen-texto); min-height: max(600px, calc(100svh - var(--header-h))); }
+    .hero__foto { position: absolute; inset: 0; margin: 0; }
+    .hero__foto::after {
+      background:
+        linear-gradient(0deg, var(--negro), transparent 162px),
+        linear-gradient(90deg, #141414 20%, #141414ec 38%, #14141461 57%, transparent 74%);
+    }
+    .slide :global(img) { object-position: var(--pd); }
+    .hero__filete { width: 53px; height: 4px; margin-bottom: 32px; }
+    .hero__damero { position: absolute; right: 64px; bottom: 49px; }
+  }
+</style>

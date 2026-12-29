@@ -1,0 +1,45 @@
+---
+import { WHATSAPP, INSTAGRAM } from '../config';
+---
+<footer class="footer">
+  <img class="footer__logo" src="/img/firma-sr-web.svg" alt="Street Racing Motoparts" width="313" height="50" />
+
+  <div class="footer__social">
+    <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram de Street Racing Motoparts">
+      <img src="/img/instagram-neutro.svg" alt="" width="20" height="20" />
+    </a>
+    <a href={WHATSAPP} target="_blank" rel="noopener" aria-label="WhatsApp de Street Racing Motoparts">
+      <img src="/img/whatsapp-neutro.svg" alt="" width="20" height="20" />
+    </a>
+  </div>
+  <a class="footer__arroba" href={INSTAGRAM} target="_blank" rel="noopener">@streetracingmotoparts</a>
+
+  <p class="footer__lugar">Buenos Aires, Argentina<br />Envíos a todo el país</p>
+  <p class="footer__legal">KTM es una marca de terceros.</p>
+
+  <div class="damero footer__damero" aria-hidden="true"></div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    margin-inline: var(--margen-texto);
+    padding: 32px 0 28px;
+    border-top: 1px solid var(--divisor);
+  }
+  .footer__logo { width: var(--logo-w); height: auto; margin-left: calc(var(--margen) - var(--margen-texto)); }
+  .footer__social { display: flex; gap: 4px; margin: 26px 0 0 -12px; }
+  .footer__social a { padding: 12px; line-height: 0; }
+  .footer__social img { width: 20px; height: 20px; }
+  .footer__arroba {
+    display: inline-block; margin-top: 2px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--icono);
+  }
+  .footer__lugar { margin-top: 32px; font-size: 16px; color: var(--texto-sec); }
+  .footer__legal { margin-top: 28px; font-size: 14px; color: var(--texto-sec); }
+
+  @media (min-width: 1024px) {
+    .footer { margin-inline: var(--margen-texto); border-top: 0; padding-top: 32px; }
+    .footer__damero { position: absolute; right: 0; bottom: 30px; }
+  }
+</style>
