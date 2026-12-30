@@ -2,15 +2,16 @@
 Options -Indexes
 AddDefaultCharset UTF-8
 
-# --- HTTPS obligatorio (requiere el SSL activo en Hostinger) ---
+# --- Dominio canónico: sin www y con HTTPS (requiere el SSL activo en Hostinger) ---
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-# --- Opcional: unificar con o sin www (descomentá UNA y poné tu dominio) ---
-# Sin www:
-# RewriteCond %{HTTP_HOST} ^www\.tudominio\.com\.ar$ [NC]
-# RewriteRule ^(.*)$ https://tudominio.com.ar/$1 [R=301,L]
+# www -> sin www (una sola redirección, directo a https)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# http -> https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 ErrorDocument 404 /404.html
 

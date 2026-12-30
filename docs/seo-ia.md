@@ -10,7 +10,11 @@ Nadie puede garantizar que te recomienden. Esto sube las chances.
 - Datos estructurados (JSON-LD): negocio como `AutoPartsStore`, Buenos Aires, servicio a toda
   Argentina, teléfono e Instagram. **Se activan solo al compilar con el dominio** (ver más abajo).
 - `robots.txt`, sitemap (con dominio), página 404, íconos y manifiesto.
-- `.htaccess` con HTTPS, cabeceras de seguridad, compresión y caché.
+- `.htaccess` con redirección a HTTPS y de `www` a sin `www`, cabeceras de seguridad, compresión y caché.
+- `robots.txt` con permisos explícitos para GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+  Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended y CCBot, y `llms.txt` con el
+  resumen del negocio (punto 5, hecho el 29/12/2026).
+- El dominio `streetracingmotoparts.com` es el valor por defecto del build.
 - Lighthouse (prueba con dominio de ejemplo): SEO 100, accesibilidad 100, buenas prácticas 100,
   rendimiento 99.
 
@@ -33,7 +37,7 @@ Nadie puede garantizar que te recomienden. Esto sube las chances.
    - Menciones en foros, grupos de motos y YouTube.
 4. **Indexación:** alta en Google Search Console y en Bing Webmaster Tools (ChatGPT y Copilot
    dependen bastante del índice de Bing). Enviar el sitemap en ambos.
-5. **Aviso a los rastreadores de IA:**
+5. **Aviso a los rastreadores de IA (HECHO, queda revisar bloqueos del hosting):**
    - En `robots.txt` permitir explícitamente GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot,
      ClaudeBot y Google-Extended.
    - Agregar un `llms.txt` que resuma el negocio. No está probado que los grandes modelos lo usen,
