@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import barlow800 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import { NOMBRE, INSTAGRAM, TELEFONO } from '../config';
+import { NOMBRE, INSTAGRAM, MERCADOLIBRE, TELEFONO } from '../config';
 
 interface Props { title?: string; description?: string; noindex?: boolean; schema?: boolean }
 const {
@@ -37,7 +37,7 @@ const jsonLd = site && schema ? {
       logo: new URL('/icon-512.png', site).href,
       image: og,
       telephone: TELEFONO,
-      sameAs: [INSTAGRAM],
+      sameAs: [INSTAGRAM, MERCADOLIBRE],
       address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
       areaServed: { '@type': 'Country', name: 'Argentina' },
       knowsAbout: ['Repuestos originales KTM', 'Repuestos para motos KTM', 'KTM Duke', 'KTM Adventure'],
